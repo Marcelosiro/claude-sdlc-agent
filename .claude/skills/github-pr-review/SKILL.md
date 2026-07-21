@@ -31,3 +31,4 @@ Performs a real code review against a real PR diff and posts it back to GitHub �
 - Never claim a review was posted without the `gh` call actually succeeding — check its exit status.
 - Don't rubber-stamp: only approve if you actually looked at the diff and found nothing worth flagging.
 - Keep findings concrete — file, line, what's wrong, why it's wrong. No vague "consider improving X."
+- **Self-authored PRs**: GitHub rejects `--approve`/`--request-changes` when the reviewing account is also the PR author ("Can not approve your own pull request"). If `gh pr review --approve` fails with that error, fall back to `--comment` with the same verdict spelled out in the body (e.g. "No blocking issues found — would approve") and note in the report that this ran as the PR author.
